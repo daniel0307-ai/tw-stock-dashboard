@@ -16,6 +16,14 @@ from .twse import NoData, _col, _find_table, _tables, http_json, num
 
 BASE = "https://www.tpex.org.tw/www/zh-tw"
 
+# market_summary 的警告 → 代表該項資料的欄位（同日重跑抓不到時，用來判斷稍早是否已有數值）
+WARN_KEYS = {
+    "櫃買指數暫無資料": "tpex_index",
+    "上櫃成交資料暫無資料": "tpex_value",
+    "上櫃三大法人暫無資料": "tpex_inst_total",
+    "上櫃融資暫無資料": "tpex_margin_bal",
+}
+
 
 def _d(d: date) -> str:
     return d.strftime("%Y/%m/%d")

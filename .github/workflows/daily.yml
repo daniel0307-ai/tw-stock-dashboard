@@ -59,7 +59,9 @@ jobs:
           if git diff --cached --quiet; then
             echo "沒有新資料"
           else
-            git commit -m "資料更新 $(TZ=Asia/Taipei date +%F)"
+            # commit 訊息用資料日期（latest.json 的 date），不是執行當天；補跑舊日期或 --latest 時才不會標錯
+            DATA_DATE=$(python -c "import json; print(json.load(open('docs/data/latest.json', encoding='utf-8'))['date'])" 2>/dev/null || TZ=Asia/Taipei date +%F)
+            git commit -m "資料更新 ${DATA_DATE}"
             git pull --rebase origin main   # 執行期間若儀表板又存了設定，先合併再推
             git push
           fi
@@ -91,6 +93,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "資料庫沒有新資料"
           else
-            git commit -q -m "資料 $(TZ=Asia/Taipei date +%F)"
+            DATA_DATE="${{ github.event.inputs.date }}"
+            [ -n "$DATA_DATE" ] || DATA_DATE=$(TZ=Asia/Taipei date +%F)
+            git commit -q -m "資料 ${DATA_DATE}"
             git push
           fi
