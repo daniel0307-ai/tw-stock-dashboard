@@ -23,6 +23,12 @@ LOOKBACK = 14  # 往前抓幾天，用來算「較前一交易日」
 # (欄位前綴, 行情代碼 futDataDown, 法人代碼 futContractsDateDown, 顯示名稱)
 PRODUCTS = [("fut", "TX", "TXF", "台指期"), ("mtx", "MTX", "MXF", "小台"), ("tmf", "TMF", "TMF", "微台")]
 
+# market_summary 的警告 → 代表該項資料的欄位（同日重跑抓不到時，用來判斷稍早是否已有數值）
+WARN_KEYS = {"選擇權 P/C 比暫無資料": "pc_ratio"}
+for _pre, _q, _i, _label in PRODUCTS:
+    WARN_KEYS[f"{_label}行情暫無資料"] = f"{_pre}_close"
+    WARN_KEYS[f"{_label}三大法人未平倉暫無資料"] = "fut_foreign_oi" if _pre == "fut" else f"{_pre}_retail_ratio"
+
 
 def _rows(text: str) -> list[list[str]]:
     return [r for r in csv.reader(io.StringIO(text.lstrip("﻿"))) if r]

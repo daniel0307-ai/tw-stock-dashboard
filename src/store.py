@@ -12,9 +12,10 @@ PRICES = HIST / "prices"
 INST = HIST / "inst"
 MARKET = HIST / "market.csv"
 PICKS = HIST / "picks.csv"
+SAMEDAY = HIST / "sameday"   # 當日稍早抓到的個股資料（本益比、融資），同日重跑抓不到時沿用
 CONFIG = ROOT / "config"
 
-for p in (PRICES, INST):
+for p in (PRICES, INST, SAMEDAY):
     p.mkdir(parents=True, exist_ok=True)
 
 MARKET_COLS = ["date", "taiex", "taiex_change", "taiex_change_pct", "value",
@@ -63,13 +64,42 @@ def load_market() -> pd.DataFrame:
     return pd.DataFrame(columns=MARKET_COLS)
 
 
-def update_market(d: str, values: dict) -> None:
-    """更新某天的大盤數據（只覆蓋有給的欄位）。"""
+def market_row(d: str) -> dict:
+    """某天已存的大盤數據（沒有就回傳空 dict）。"""
     m = load_market()
     old = m[m["date"] == d].to_dict("records")
-    row = old[0] if old else {}
-    row.update({"date": d, **values})
+    return old[0] if old else {}
+
+
+def _blank(v) -> bool:
+    return v is None or (isinstance(v, float) and v != v)
+
+
+def update_market(d: str, values: dict) -> None:
+    """更新某天的大盤數據：只覆蓋有給、而且有值的欄位。
+    同日重跑時，這次抓不到（None）的欄位會保留稍早那次的數值，不會被清空。"""
+    row = market_row(d)
+    row.update({"date": d, **{k: v for k, v in values.items() if not _blank(v)}})
     upsert_market(row)
+
+
+def has_value(row: dict, key: str) -> bool:
+    return key in row and not _blank(row[key])
+
+
+def save_sameday(name: str, d: str, df: pd.DataFrame) -> None:
+    """存當日抓到的個股資料（每種只留最新一天，檔案不會一直變多）。"""
+    df.assign(date=d).to_csv(SAMEDAY / f"{name}.csv", index=False)
+
+
+def load_sameday(name: str, d: str) -> pd.DataFrame | None:
+    """讀回同一天稍早存的個股資料；日期不同或沒有檔案就回傳 None。"""
+    f = SAMEDAY / f"{name}.csv"
+    if not f.exists():
+        return None
+    df = pd.read_csv(f, dtype={"code": str, "date": str})
+    df = df[df["date"] == d].drop(columns="date")
+    return df if not df.empty else None
 
 
 def upsert_market(row: dict) -> None:

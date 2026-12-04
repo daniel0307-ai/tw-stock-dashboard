@@ -34,6 +34,16 @@ def save_quotes(d: date, quotes: pd.DataFrame, market: dict) -> None:
     store.update_market(ds, {k: market.get(k) for k in ("taiex", "taiex_change", "taiex_change_pct", "value")})
 
 
+KEPT = "（這次沒抓到，沿用本日稍早的數值）"
+
+
+def keep_earlier(warns: list[str], keys: dict[str, str], ds: str) -> list[str]:
+    """同日重跑時，某項抓不到但稍早那次已存了數值：數值本身 update_market 會保留，
+    這裡把警告改成「沿用本日稍早的數值」，免得儀表板誤以為沒有資料。"""
+    row = store.market_row(ds)
+    return [w + KEPT if w in keys and store.has_value(row, keys[w]) else w for w in warns]
+
+
 def backfill(target: date, cfg: dict, warnings: list[str]) -> None:
     """確保 target 往前 backfill_price_days 個交易日都有資料（首次執行或漏跑時自動補）。"""
     h = cfg["history"]
@@ -102,40 +112,56 @@ def main(argv=None) -> int:
     save_quotes(target, quotes, market)
     log(f"行情 {ds}：{len(quotes)} 檔")
 
-    # 2. 本益比／殖利率、三大法人
+    # 2. 本益比／殖利率、三大法人、融資
+    #    同日重跑（例如 20:26 補跑）時，這次抓不到的項目沿用稍早那次的結果，不要用空值蓋掉
+    had_inst = (store.INST / f"{ds}.csv").exists()
     try:
         valuation = twse.fetch_valuation(target)
+        store.save_sameday("valuation", ds, valuation)
     except twse.NoData:
-        valuation = pd.DataFrame(columns=["code", "pe", "yield", "pb"])
-        warnings.append("今日本益比／殖利率資料尚未公布，價值型篩選暫無結果")
+        valuation = store.load_sameday("valuation", ds)
+        if valuation is not None:
+            warnings.append("本益比／殖利率" + KEPT)
+        else:
+            valuation = pd.DataFrame(columns=["code", "pe", "yield", "pb"])
+            warnings.append("今日本益比／殖利率資料尚未公布，價值型篩選暫無結果")
     try:
         store.save_day(store.INST, ds, twse.fetch_institutional(target))
     except twse.NoData:
-        warnings.append("今日三大法人個股資料尚未公布，動能型的法人條件以前一日為準")
+        if had_inst:
+            warnings.append("三大法人個股資料" + KEPT)
+        else:
+            warnings.append("今日三大法人個股資料尚未公布，動能型的法人條件以前一日為準")
     try:
         mi = twse.fetch_market_institutional(target)
         store.update_market(ds, {"inst_foreign": mi["foreign"], "inst_trust": mi["trust"],
                                  "inst_dealer": mi["dealer"], "inst_total": mi["total"]})
     except twse.NoData:
-        warnings.append("今日三大法人合計資料尚未公布")
+        warnings.extend(keep_earlier(["今日三大法人合計資料尚未公布"], {"今日三大法人合計資料尚未公布": "inst_total"}, ds))
     margin = pd.DataFrame(columns=["code", "margin_prev", "margin_today"])
     try:
         msum, margin = twse.fetch_margin(target)
         store.update_market(ds, msum)
     except twse.NoData:
-        warnings.append("今日上市融資資料尚未公布")
+        warnings.extend(keep_earlier(["今日上市融資資料尚未公布"], {"今日上市融資資料尚未公布": "margin_bal"}, ds))
+    if margin.empty:
+        margin = store.load_sameday("margin", ds)
+        if margin is None:
+            margin = pd.DataFrame(columns=["code", "margin_prev", "margin_today"])
+    else:
+        store.save_sameday("margin", ds, margin)
 
     # 2b. 上櫃大盤數據（失敗不中斷）
     tp, tw = tpex.market_summary(target, log=log)
     if tp:
         store.update_market(ds, tp)
-    warnings.extend(tw)
+    warnings.extend(keep_earlier(tw, tpex.WARN_KEYS, ds))
 
     # 2c. 期貨（台指期、法人未平倉、P/C 比；失敗不中斷）
     fu, fw = taifex.market_summary(target, market.get("taiex"), log=log)
     if fu:
         store.update_market(ds, fu)
-    warnings.extend(fw)
+    warnings.extend(keep_earlier(fw, taifex.WARN_KEYS, ds))
 
     # 3. 補歷史 & 清理
     backfill(target, cfg, warnings)

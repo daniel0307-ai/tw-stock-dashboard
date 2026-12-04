@@ -11,7 +11,7 @@
 4. **第一次手動執行**：Actions → 「每日台股篩選」→ Run workflow。第一次會往回補 70 個交易日的歷史，大約 8–10 分鐘。
 5. 跑完後打開 `https://<你的帳號>.github.io/<repo 名稱>/` 就能看到儀表板。
 
-之後每個交易日 17:47 和 20:26（補跑）會自動執行，休市日不會更新。
+之後每個交易日 17:47 和 20:26（補跑）會自動執行，休市日不會更新。同一天補跑時，這次抓不到的資料（上櫃、期貨、本益比、融資等）會沿用稍早那次的數值，不會被清空；「注意事項」會標示「沿用本日稍早的數值」。自動 commit 訊息用的是資料日期。
 
 ## 日常調整
 
@@ -59,6 +59,7 @@ src/providers/finmind.py   FinMind 月營收（成長型用）
 docs/index.html            儀表板頁面
 docs/data/latest.json      儀表板讀取的資料（排程產生）
 docs/data/history/         歷史行情、法人、大盤、選股紀錄
+docs/data/history/sameday/ 當日稍早抓到的本益比、融資（只留最新一天，同日補跑抓不到時沿用）
 tests/mock_run.py          用模擬資料離線測試：python tests/mock_run.py 2026-11-17
 tests/mock_datalake.py     離線測試回測資料庫：python tests/mock_datalake.py /tmp/lake 2026-11-18 2026-11-19 2026-11-20
 CLAUDE.md                  給 Claude Code 的專案說明
