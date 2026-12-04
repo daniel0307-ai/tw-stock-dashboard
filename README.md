@@ -1,6 +1,6 @@
 # 台股每日儀表板
 
-每個交易日 17:47（台北時間）自動抓取證交所與櫃買中心盤後資料，跑三種篩選（價值、動能、成長），更新 GitHub Pages 上的儀表板。
+每個交易日 17:47（台北時間）自動抓取證交所、櫃買中心與期交所的盤後資料，跑三種篩選（價值、動能、成長），更新 GitHub Pages 上的儀表板。同一個排程也會把上市＋上櫃的完整資料寫進私人 repo `tw-stock-data`，作為回測資料庫。
 
 ## 一次性設定（約 10 分鐘）
 
@@ -27,29 +27,46 @@
 只勾選這個 repo，權限 `Contents` 與 `Actions` 設為 Read and write，貼回儀表板即可。
 權杖只存在該裝置的瀏覽器；換電腦或手機要再貼一次。儲存後會自動觸發排程重算（週末也可以），約 3–5 分鐘後重新整理頁面。
 
-## 啟用成長型（之後）
+## 啟用成長型
+
+成長型篩選用 FinMind 的月營收資料，程式已經寫好，只要設定 token：
 
 1. 註冊 FinMind，取得 API token。
 2. Settings → Secrets and variables → Actions → New repository secret，名稱 `FINMIND_TOKEN`。
-3. 實作 `src/providers/finmind.py` 的 `get_monthly_revenue()`（檔案內有回傳格式說明），其他程式不用改。
+
+沒設定時，儀表板的成長型會顯示「尚未啟用」。免費帳號每小時有 600 次的查詢額度，程式只查通過流動性門檻且站上 60 日均線的候選股，並會快取結果；額度用完時，下次排程會接著補。
+
+## 啟用回測資料庫（選用）
+
+1. 建立一個私人 repo，名稱 `tw-stock-data`（要和這個 repo 在同一個帳號底下）。
+2. 建立 fine-grained token：只勾選 `tw-stock-data`，權限 `Contents` 設為 Read and write。
+3. 在這個 repo 的 Settings → Secrets and variables → Actions 新增 secret，名稱 `DATA_REPO_TOKEN`，貼上 token。
+
+之後每次排程都會寫入資料庫，資料全部是 parquet 格式（上市＋上櫃的行情、三大法人、本益比，以及除權息事件），存的是原始價。這個步驟失敗也不會影響儀表板。
 
 ## 資料夾結構
 
 ```
-config/                 設定（自選股、篩選門檻）
-src/twse.py             證交所資料抓取與解析
-src/analysis.py         指標、篩選、成效追蹤
-src/main.py             排程進入點
-src/providers/          其他資料來源（FinMind 預留）
-docs/index.html         儀表板頁面
-docs/data/latest.json   儀表板讀取的資料（排程產生）
-docs/data/history/      歷史行情、法人、大盤、選股紀錄
-tests/mock_run.py       用模擬資料離線測試：python tests/mock_run.py 2026-11-17
+config/                    設定（自選股、分組、篩選門檻）
+src/main.py                儀表板排程進入點
+src/twse.py                證交所（上市）資料抓取與解析
+src/tpex.py                櫃買中心（上櫃）大盤數據
+src/taifex.py              期交所：台指期、法人未平倉、P/C 比、散戶多空比
+src/analysis.py            指標、篩選、成效追蹤
+src/store.py               歷史資料存取
+src/datalake.py            回測資料庫（tw-stock-data）寫入
+src/providers/finmind.py   FinMind 月營收（成長型用）
+docs/index.html            儀表板頁面
+docs/data/latest.json      儀表板讀取的資料（排程產生）
+docs/data/history/         歷史行情、法人、大盤、選股紀錄
+tests/mock_run.py          用模擬資料離線測試：python tests/mock_run.py 2026-11-17
+tests/mock_datalake.py     離線測試回測資料庫：python tests/mock_datalake.py /tmp/lake 2026-11-18 2026-11-19 2026-11-20
+CLAUDE.md                  給 Claude Code 的專案說明
 ```
 
 ## 已知限制
 
-- 只涵蓋上市股票；上櫃股票放進自選股會顯示「無資料」。
+- 篩選與自選股只涵蓋上市股票；上櫃股票放進自選股會顯示「無資料」（上櫃只用在大盤數據與回測資料庫）。
 - 尚未排除全額交割股（流動性門檻通常已濾掉大部分）。
 - 證交所有頻率限制，程式每次請求間隔 3.5 秒；若 GitHub 的機器被證交所擋住，Actions 紀錄會顯示「抓取失敗」。
 
