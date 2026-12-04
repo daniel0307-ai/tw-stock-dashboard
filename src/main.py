@@ -113,7 +113,7 @@ def main(argv=None) -> int:
     log(f"行情 {ds}：{len(quotes)} 檔")
 
     # 2. 本益比／殖利率、三大法人、融資
-    #    同日重跑（例如 20:26 補跑）時，這次抓不到的項目沿用稍早那次的結果，不要用空值蓋掉
+    #    同日重跑（例如晚上補跑）時，這次抓不到的項目沿用稍早那次的結果，不要用空值蓋掉
     had_inst = (store.INST / f"{ds}.csv").exists()
     try:
         valuation = twse.fetch_valuation(target)
