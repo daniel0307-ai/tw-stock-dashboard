@@ -1,6 +1,6 @@
 {
  "date": "2026-12-07",
- "generated_at": "2026-12-07 17:43",
+ "generated_at": "2026-12-07 18:09",
  "history_days": 81,
  "warnings": [
   "今日上市融資資料尚未公布",
@@ -59,7 +59,7 @@
   "tpex_index": 300.13,
   "tpex_change": -17.77,
   "tpex_change_pct": -5.59,
-  "tpex_value": 115954412766.0,
+  "tpex_value": 116943362766.0,
   "tpex_inst_foreign": 826032797.58,
   "tpex_inst_trust": -1302181664.4,
   "tpex_inst_dealer": -801294350.38,
@@ -663,6 +663,32 @@
    "yield": 3.04,
    "pb": 1.12,
    "hits": []
+  },
+  {
+   "code": "2313",
+   "name": "華通",
+   "group": "",
+   "note": "",
+   "status": "ok",
+   "close": 217.0,
+   "chg_pct": 0.0,
+   "volume": 12635.04,
+   "vol_ratio": 0.23,
+   "ma20_dist": 13.82,
+   "ma60_dist": 2.32,
+   "foreign1": 591.24,
+   "foreign5": 8218.64,
+   "trust1": -14.0,
+   "trust5": 26495.92,
+   "dealer5": 80.91,
+   "margin_chg": null,
+   "margin_bal": null,
+   "pe": 35.93,
+   "yield": 1.29,
+   "pb": 4.49,
+   "hits": [
+    "成長型"
+   ]
   }
  ],
  "groups": [
