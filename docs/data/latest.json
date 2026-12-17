@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-17 17:03",
+ "generated_at": "2026-12-17 20:15",
  "history_days": 89,
  "warnings": [
   "今日上市融資資料尚未公布",
@@ -49,21 +49,21 @@
   "taiex": 38267.23,
   "taiex_change": 1400.71,
   "taiex_change_pct": 3.8,
-  "value": 756672790300.0,
+  "value": 764865442642.0,
   "inst_foreign": -9622156445.0,
-  "inst_trust": 16877953602.0,
+  "inst_trust": 19512394699.0,
   "inst_dealer": 5694245811.0,
-  "inst_total": 12950042968.0,
+  "inst_total": 15584484065.0,
   "margin_chg": null,
   "margin_bal": null,
   "tpex_index": 303.62,
   "tpex_change": 12.7,
   "tpex_change_pct": 4.37,
-  "tpex_value": 138895898380.0,
+  "tpex_value": 140160798380.0,
   "tpex_inst_foreign": -5149177150.43,
-  "tpex_inst_trust": 3286036606.0,
+  "tpex_inst_trust": 2882708246.0,
   "tpex_inst_dealer": 916645651.61,
-  "tpex_inst_total": -946494892.82,
+  "tpex_inst_total": -1349823252.82,
   "tpex_margin_chg": null,
   "tpex_margin_bal": null,
   "fut_month": 202701.0,
@@ -408,14 +408,14 @@
    "status": "ok",
    "close": 2090.0,
    "chg_pct": 3.47,
-   "volume": 32037.69,
-   "vol_ratio": 0.92,
+   "volume": 34041.69,
+   "vol_ratio": 0.98,
    "ma20_dist": -2.45,
    "ma60_dist": -9.54,
    "foreign1": -837.08,
    "foreign5": -18493.67,
-   "trust1": 468.75,
-   "trust5": -311.83,
+   "trust1": 480.51,
+   "trust5": -300.08,
    "dealer5": 6244.42,
    "margin_chg": null,
    "margin_bal": null,
@@ -480,14 +480,14 @@
    "status": "ok",
    "close": 1035.0,
    "chg_pct": 6.59,
-   "volume": 12741.54,
+   "volume": 12759.54,
    "vol_ratio": 0.82,
    "ma20_dist": -2.47,
    "ma60_dist": -25.7,
    "foreign1": 480.53,
    "foreign5": 1939.16,
-   "trust1": 337.06,
-   "trust5": -3165.91,
+   "trust1": 344.06,
+   "trust5": -3158.91,
    "dealer5": -1764.46,
    "margin_chg": null,
    "margin_bal": null,
@@ -534,8 +534,8 @@
    "ma60_dist": -23.53,
    "foreign1": -344.87,
    "foreign5": -2438.73,
-   "trust1": -4.49,
-   "trust5": -4901.22,
+   "trust1": -27.49,
+   "trust5": -4924.22,
    "dealer5": 597.55,
    "margin_chg": null,
    "margin_bal": null,
@@ -672,8 +672,8 @@
    "status": "ok",
    "close": 186.0,
    "chg_pct": 6.9,
-   "volume": 109426.79,
-   "vol_ratio": 2.83,
+   "volume": 110969.08,
+   "vol_ratio": 2.87,
    "ma20_dist": -4.15,
    "ma60_dist": -10.82,
    "foreign1": -14468.55,
@@ -2474,7 +2474,7 @@
    "key": "momentum",
    "label": "動能型",
    "status": "",
-   "count": 12,
+   "count": 14,
    "rows": [
     {
      "code": "3036",
@@ -2505,7 +2505,7 @@
      "foreign_streak": 0.0,
      "trust_streak": 7.0,
      "foreign5": -30337.58,
-     "trust5": 30910.81,
+     "trust5": 30916.81,
      "hits": [
       "動能型"
      ]
@@ -2549,14 +2549,14 @@
      "name": "緯穎",
      "close": 1565.0,
      "chg_pct": 3.99,
-     "volume": 7173.72,
-     "avg_vol20": 4641.7,
+     "volume": 7204.72,
+     "avg_vol20": 4643.25,
      "ma20_dist": 3.76,
-     "vol_ratio": 2.08,
+     "vol_ratio": 2.09,
      "foreign_streak": 0.0,
      "trust_streak": 3.0,
      "foreign5": -2293.03,
-     "trust5": 3737.99,
+     "trust5": 3799.99,
      "hits": [
       "動能型"
      ]
@@ -2594,6 +2594,24 @@
      "trust5": -3278.77,
      "hits": [
       "動能型"
+     ]
+    },
+    {
+     "code": "6526",
+     "name": "達發",
+     "close": 767.0,
+     "chg_pct": 1.19,
+     "volume": 3506.98,
+     "avg_vol20": 1643.88,
+     "ma20_dist": 10.67,
+     "vol_ratio": 1.91,
+     "foreign_streak": 0.0,
+     "trust_streak": 9.0,
+     "foreign5": -3.7,
+     "trust5": 911.0,
+     "hits": [
+      "動能型",
+      "成長型"
      ]
     },
     {
@@ -2650,14 +2668,32 @@
      ]
     },
     {
+     "code": "3661",
+     "name": "世芯-KY",
+     "close": 4480.0,
+     "chg_pct": -0.33,
+     "volume": 7382.49,
+     "avg_vol20": 4116.62,
+     "ma20_dist": 12.71,
+     "vol_ratio": 1.68,
+     "foreign_streak": 1.0,
+     "trust_streak": 14.0,
+     "foreign5": 972.64,
+     "trust5": 511.32,
+     "hits": [
+      "動能型",
+      "成長型"
+     ]
+    },
+    {
      "code": "2382",
      "name": "廣達",
      "close": 270.5,
      "chg_pct": 2.46,
-     "volume": 14037.08,
-     "avg_vol20": 12077.82,
+     "volume": 14337.08,
+     "avg_vol20": 12092.82,
      "ma20_dist": 0.72,
-     "vol_ratio": 1.61,
+     "vol_ratio": 1.64,
      "foreign_streak": 0.0,
      "trust_streak": 8.0,
      "foreign5": -793.68,
@@ -2716,6 +2752,7 @@
      "rev_yoy": 520.89,
      "rev_ym": "2026-11",
      "hits": [
+      "動能型",
       "成長型"
      ]
     },
@@ -2781,8 +2818,8 @@
      "name": "智邦",
      "close": 1830.0,
      "chg_pct": 7.65,
-     "volume": 7393.95,
-     "avg_vol20": 6319.38,
+     "volume": 7413.95,
+     "avg_vol20": 6320.38,
      "ma60_dist": 8.18,
      "rev_yoy": 106.61,
      "rev_ym": "2026-11",
@@ -2837,8 +2874,8 @@
      "name": "研華",
      "close": 706.0,
      "chg_pct": 2.77,
-     "volume": 5762.75,
-     "avg_vol20": 3286.89,
+     "volume": 5792.75,
+     "avg_vol20": 3288.39,
      "ma60_dist": 8.2,
      "rev_yoy": 97.54,
      "rev_ym": "2026-11",
@@ -2941,6 +2978,7 @@
      "rev_yoy": 58.56,
      "rev_ym": "2026-11",
      "hits": [
+      "動能型",
       "成長型"
      ]
     },
@@ -3233,7 +3271,7 @@
    {
     "key": "momentum",
     "label": "動能型",
-    "total_picks": 93,
+    "total_picks": 95,
     "pick_days": 18,
     "n5": 58,
     "avg5": -2.69,
@@ -3272,7 +3310,7 @@
    {
     "date": "2026-12-17",
     "strategy": "動能型",
-    "count": 12,
+    "count": 14,
     "avg5": null,
     "mkt5": null,
     "avg20": null,
