@@ -1,9 +1,8 @@
 {
  "date": "2026-12-18",
- "generated_at": "2026-12-18 17:06",
+ "generated_at": "2026-12-18 20:18",
  "history_days": 90,
  "warnings": [
-  "今日本益比／殖利率資料尚未公布，價值型篩選暫無結果",
   "今日上市融資資料尚未公布",
   "上櫃融資暫無資料"
  ],
@@ -50,21 +49,21 @@
   "taiex": 38437.38,
   "taiex_change": 170.15,
   "taiex_change_pct": 0.44,
-  "value": 1043605722558.0,
+  "value": 1059704025774.0,
   "inst_foreign": 20770858207.0,
-  "inst_trust": -2050597535.0,
+  "inst_trust": -1082472535.0,
   "inst_dealer": 1781352428.0,
-  "inst_total": 20501613100.0,
+  "inst_total": 21469738100.0,
   "margin_chg": null,
   "margin_bal": null,
   "tpex_index": 300.16,
   "tpex_change": -3.46,
   "tpex_change_pct": -1.14,
-  "tpex_value": 194692943718.0,
+  "tpex_value": 195174708918.0,
   "tpex_inst_foreign": 6591609043.42,
-  "tpex_inst_trust": 1352198250.0,
+  "tpex_inst_trust": 1082976250.0,
   "tpex_inst_dealer": -438046387.41,
-  "tpex_inst_total": 7505760906.01,
+  "tpex_inst_total": 7236538906.01,
   "tpex_margin_chg": null,
   "tpex_margin_bal": null,
   "fut_month": 202701.0,
@@ -409,8 +408,8 @@
    "status": "ok",
    "close": 2125.0,
    "chg_pct": 1.67,
-   "volume": 50374.35,
-   "vol_ratio": 1.4,
+   "volume": 54350.35,
+   "vol_ratio": 1.51,
    "ma20_dist": -1.11,
    "ma60_dist": -7.81,
    "foreign1": 6480.12,
@@ -420,9 +419,9 @@
    "dealer5": 7375.93,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 21.63,
+   "yield": 1.04,
+   "pb": 7.87,
    "hits": []
   },
   {
@@ -468,9 +467,9 @@
    "dealer5": 2155.49,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 30.2,
+   "yield": 1.25,
+   "pb": 5.49,
    "hits": []
   },
   {
@@ -492,9 +491,9 @@
    "dealer5": -1499.71,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 31.53,
+   "yield": 1.1,
+   "pb": 8.57,
    "hits": []
   },
   {
@@ -516,9 +515,9 @@
    "dealer5": 806.52,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 40.43,
+   "yield": 0.4,
+   "pb": 6.17,
    "hits": []
   },
   {
@@ -540,9 +539,9 @@
    "dealer5": 862.92,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 19.73,
+   "yield": 1.73,
+   "pb": 3.76,
    "hits": []
   },
   {
@@ -553,7 +552,7 @@
    "status": "ok",
    "close": 411.0,
    "chg_pct": -7.95,
-   "volume": 42181.08,
+   "volume": 42183.08,
    "vol_ratio": 1.42,
    "ma20_dist": -17.58,
    "ma60_dist": -45.21,
@@ -564,9 +563,9 @@
    "dealer5": 228.51,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 44.29,
+   "yield": 0.37,
+   "pb": 4.61,
    "hits": []
   },
   {
@@ -577,7 +576,7 @@
    "status": "ok",
    "close": 633.0,
    "chg_pct": -3.51,
-   "volume": 48085.69,
+   "volume": 48151.69,
    "vol_ratio": 1.71,
    "ma20_dist": -4.78,
    "ma60_dist": -29.23,
@@ -588,9 +587,9 @@
    "dealer5": 230.62,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 32.76,
+   "yield": 0.31,
+   "pb": 5.85,
    "hits": []
   },
   {
@@ -612,9 +611,9 @@
    "dealer5": 567.33,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 19.69,
+   "yield": 1.11,
+   "pb": 1.66,
    "hits": []
   },
   {
@@ -631,14 +630,14 @@
    "ma60_dist": -14.88,
    "foreign1": -115.68,
    "foreign5": 130.71,
-   "trust1": 364.15,
-   "trust5": 357.83,
+   "trust1": 363.77,
+   "trust5": 357.45,
    "dealer5": 153.12,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 27.69,
+   "yield": 0.83,
+   "pb": 14.69,
    "hits": []
   },
   {
@@ -660,9 +659,9 @@
    "dealer5": 4556.37,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 18.01,
+   "yield": 3.21,
+   "pb": 1.06,
    "hits": []
   },
   {
@@ -684,9 +683,9 @@
    "dealer5": 241.42,
    "margin_chg": null,
    "margin_bal": null,
-   "pe": null,
-   "yield": null,
-   "pb": null,
+   "pe": 30.96,
+   "yield": 1.5,
+   "pb": 3.87,
    "hits": []
   }
  ],
@@ -2106,14 +2105,413 @@
    "key": "value",
    "label": "價值型",
    "status": "",
-   "count": 0,
-   "rows": []
+   "count": 28,
+   "rows": [
+    {
+     "code": "4915",
+     "name": "致伸",
+     "close": 43.2,
+     "chg_pct": 0.58,
+     "volume": 7965.55,
+     "avg_vol20": 3507.05,
+     "pe": 10.14,
+     "yield": 10.58,
+     "pb": 0.97,
+     "hits": [
+      "價值型",
+      "動能型"
+     ]
+    },
+    {
+     "code": "9938",
+     "name": "百和",
+     "close": 31.45,
+     "chg_pct": 4.14,
+     "volume": 1408.96,
+     "avg_vol20": 1196.48,
+     "pe": 11.61,
+     "yield": 9.54,
+     "pb": 0.71,
+     "hits": [
+      "價值型",
+      "動能型"
+     ]
+    },
+    {
+     "code": "2211",
+     "name": "長榮鋼",
+     "close": 75.2,
+     "chg_pct": -1.05,
+     "volume": 4365.4,
+     "avg_vol20": 1396.95,
+     "pe": 10.3,
+     "yield": 8.64,
+     "pb": 1.07,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2504",
+     "name": "國產",
+     "close": 32.2,
+     "chg_pct": -0.62,
+     "volume": 1633.14,
+     "avg_vol20": 1511.23,
+     "pe": 10.42,
+     "yield": 8.07,
+     "pb": 1.41,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2393",
+     "name": "億光",
+     "close": 58.3,
+     "chg_pct": -1.69,
+     "volume": 2590.51,
+     "avg_vol20": 1403.85,
+     "pe": 11.87,
+     "yield": 7.72,
+     "pb": 1.3,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2385",
+     "name": "群光",
+     "close": 94.6,
+     "chg_pct": 0.64,
+     "volume": 2534.98,
+     "avg_vol20": 2231.47,
+     "pe": 11.64,
+     "yield": 7.61,
+     "pb": 1.49,
+     "hits": [
+      "價值型",
+      "動能型"
+     ]
+    },
+    {
+     "code": "9958",
+     "name": "世紀鋼",
+     "close": 60.5,
+     "chg_pct": -0.17,
+     "volume": 1672.66,
+     "avg_vol20": 2001.1,
+     "pe": 9.59,
+     "yield": 7.44,
+     "pb": 1.17,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "6412",
+     "name": "群電",
+     "close": 51.0,
+     "chg_pct": -0.97,
+     "volume": 788.32,
+     "avg_vol20": 1205.77,
+     "pe": 11.14,
+     "yield": 7.25,
+     "pb": 1.3,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "6005",
+     "name": "群益證",
+     "close": 23.65,
+     "chg_pct": 0.0,
+     "volume": 4233.92,
+     "avg_vol20": 4405.87,
+     "pe": 5.05,
+     "yield": 7.23,
+     "pb": 1.06,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "close": 32.3,
+     "chg_pct": 1.73,
+     "volume": 10800.75,
+     "avg_vol20": 7394.65,
+     "pe": 10.0,
+     "yield": 7.12,
+     "pb": 0.61,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "7901",
+     "name": "大大寬頻",
+     "close": 53.4,
+     "chg_pct": 0.0,
+     "volume": 1431.47,
+     "avg_vol20": 1431.47,
+     "pe": 10.94,
+     "yield": 7.12,
+     "pb": 1.16,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2812",
+     "name": "台中銀",
+     "close": 15.1,
+     "chg_pct": 2.72,
+     "volume": 11061.82,
+     "avg_vol20": 9830.83,
+     "pe": 10.2,
+     "yield": 7.02,
+     "pb": 1.01,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2903",
+     "name": "遠百",
+     "close": 19.3,
+     "chg_pct": 2.39,
+     "volume": 7626.52,
+     "avg_vol20": 2535.04,
+     "pe": 13.69,
+     "yield": 6.48,
+     "pb": 0.88,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2834",
+     "name": "臺企銀",
+     "close": 15.65,
+     "chg_pct": 0.64,
+     "volume": 19222.0,
+     "avg_vol20": 19431.91,
+     "pe": 11.68,
+     "yield": 6.39,
+     "pb": 1.03,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "5871",
+     "name": "中租-KY",
+     "close": 94.4,
+     "chg_pct": 0.0,
+     "volume": 10046.24,
+     "avg_vol20": 24472.43,
+     "pe": 8.67,
+     "yield": 6.36,
+     "pb": 0.93,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2603",
+     "name": "長榮",
+     "close": 251.5,
+     "chg_pct": -0.2,
+     "volume": 11652.49,
+     "avg_vol20": 18860.45,
+     "pe": 6.85,
+     "yield": 6.36,
+     "pb": 0.89,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "3706",
+     "name": "神達",
+     "close": 65.3,
+     "chg_pct": 2.03,
+     "volume": 28729.28,
+     "avg_vol20": 8600.81,
+     "pe": 12.8,
+     "yield": 6.13,
+     "pb": 1.21,
+     "hits": [
+      "價值型",
+      "動能型"
+     ]
+    },
+    {
+     "code": "2838",
+     "name": "聯邦銀",
+     "close": 17.5,
+     "chg_pct": 1.16,
+     "volume": 1898.41,
+     "avg_vol20": 1641.24,
+     "pe": 12.41,
+     "yield": 6.06,
+     "pb": 0.95,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2543",
+     "name": "皇昌",
+     "close": 26.0,
+     "chg_pct": 0.58,
+     "volume": 1577.97,
+     "avg_vol20": 1252.59,
+     "pe": 8.47,
+     "yield": 5.88,
+     "pb": 1.36,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2820",
+     "name": "華票",
+     "close": 15.6,
+     "chg_pct": 0.97,
+     "volume": 2903.27,
+     "avg_vol20": 2655.99,
+     "pe": 8.76,
+     "yield": 5.77,
+     "pb": 0.77,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2347",
+     "name": "聯強",
+     "close": 73.9,
+     "chg_pct": -1.34,
+     "volume": 12308.09,
+     "avg_vol20": 5442.93,
+     "pe": 8.49,
+     "yield": 5.68,
+     "pb": 1.33,
+     "hits": [
+      "價值型",
+      "動能型"
+     ]
+    },
+    {
+     "code": "3033",
+     "name": "威健",
+     "close": 34.5,
+     "chg_pct": -0.29,
+     "volume": 2391.64,
+     "avg_vol20": 2161.76,
+     "pe": 5.96,
+     "yield": 5.57,
+     "pb": 1.31,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2501",
+     "name": "國建",
+     "close": 21.6,
+     "chg_pct": 0.93,
+     "volume": 14192.08,
+     "avg_vol20": 2999.92,
+     "pe": 5.67,
+     "yield": 5.56,
+     "pb": 0.72,
+     "hits": [
+      "價值型",
+      "動能型"
+     ]
+    },
+    {
+     "code": "2845",
+     "name": "遠東銀",
+     "close": 11.45,
+     "chg_pct": 0.44,
+     "volume": 24958.25,
+     "avg_vol20": 8193.95,
+     "pe": 11.34,
+     "yield": 5.5,
+     "pb": 0.78,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2897",
+     "name": "王道銀行",
+     "close": 9.57,
+     "chg_pct": 0.42,
+     "volume": 4325.93,
+     "avg_vol20": 3799.03,
+     "pe": 11.13,
+     "yield": 5.43,
+     "pb": 0.65,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "9904",
+     "name": "寶成",
+     "close": 24.05,
+     "chg_pct": 0.84,
+     "volume": 10849.47,
+     "avg_vol20": 11384.24,
+     "pe": 5.1,
+     "yield": 5.41,
+     "pb": 0.34,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2474",
+     "name": "可成",
+     "close": 192.0,
+     "chg_pct": -4.0,
+     "volume": 4058.8,
+     "avg_vol20": 2624.28,
+     "pe": 14.99,
+     "yield": 5.35,
+     "pb": 0.77,
+     "hits": [
+      "價值型"
+     ]
+    },
+    {
+     "code": "2851",
+     "name": "中再保",
+     "close": 42.15,
+     "chg_pct": -1.4,
+     "volume": 12169.89,
+     "avg_vol20": 3639.72,
+     "pe": 4.04,
+     "yield": 5.22,
+     "pb": 1.26,
+     "hits": [
+      "價值型"
+     ]
+    }
+   ]
   },
   {
    "key": "momentum",
    "label": "動能型",
    "status": "",
-   "count": 41,
+   "count": 42,
    "rows": [
     {
      "code": "4540",
@@ -2182,6 +2580,7 @@
      "foreign5": -6952.93,
      "trust5": 16231.74,
      "hits": [
+      "價值型",
       "動能型"
      ]
     },
@@ -2190,10 +2589,10 @@
      "name": "廣達",
      "close": 281.0,
      "chg_pct": 3.88,
-     "volume": 43312.54,
-     "avg_vol20": 13384.84,
+     "volume": 43813.54,
+     "avg_vol20": 13409.89,
      "ma20_dist": 4.06,
-     "vol_ratio": 4.17,
+     "vol_ratio": 4.21,
      "foreign_streak": 0.0,
      "trust_streak": 9.0,
      "foreign5": -20337.56,
@@ -2216,6 +2615,7 @@
      "foreign5": -7005.47,
      "trust5": 4957.0,
      "hits": [
+      "價值型",
       "動能型"
      ]
     },
@@ -2369,10 +2769,27 @@
      "foreign_streak": 2.0,
      "trust_streak": 10.0,
      "foreign5": 7308.28,
-     "trust5": 15641.04,
+     "trust5": 16593.04,
      "hits": [
       "動能型",
       "成長型"
+     ]
+    },
+    {
+     "code": "1402",
+     "name": "遠東新",
+     "close": 26.05,
+     "chg_pct": 3.37,
+     "volume": 37954.39,
+     "avg_vol20": 10877.74,
+     "ma20_dist": 0.74,
+     "vol_ratio": 2.68,
+     "foreign_streak": 3.0,
+     "trust_streak": 0.0,
+     "foreign5": 26728.57,
+     "trust5": -28628.62,
+     "hits": [
+      "動能型"
      ]
     },
     {
@@ -2398,10 +2815,10 @@
      "name": "緯穎",
      "close": 1600.0,
      "chg_pct": 2.24,
-     "volume": 11506.66,
-     "avg_vol20": 4922.24,
+     "volume": 11556.66,
+     "avg_vol20": 4924.74,
      "ma20_dist": 5.12,
-     "vol_ratio": 2.64,
+     "vol_ratio": 2.65,
      "foreign_streak": 0.0,
      "trust_streak": 4.0,
      "foreign5": -8441.16,
@@ -2411,31 +2828,14 @@
      ]
     },
     {
-     "code": "1402",
-     "name": "遠東新",
-     "close": 26.05,
-     "chg_pct": 3.37,
-     "volume": 36705.39,
-     "avg_vol20": 10815.29,
-     "ma20_dist": 0.74,
-     "vol_ratio": 2.59,
-     "foreign_streak": 3.0,
-     "trust_streak": 0.0,
-     "foreign5": 26728.57,
-     "trust5": -28628.62,
-     "hits": [
-      "動能型"
-     ]
-    },
-    {
      "code": "3036",
      "name": "文曄",
      "close": 194.0,
      "chg_pct": 4.3,
-     "volume": 34445.29,
-     "avg_vol20": 9523.92,
+     "volume": 34750.29,
+     "avg_vol20": 9539.17,
      "ma20_dist": 14.17,
-     "vol_ratio": 2.59,
+     "vol_ratio": 2.61,
      "foreign_streak": 0.0,
      "trust_streak": 7.0,
      "foreign5": -31413.84,
@@ -2477,6 +2877,7 @@
      "foreign5": -8701.57,
      "trust5": 7161.0,
      "hits": [
+      "價值型",
       "動能型"
      ]
     },
@@ -2492,7 +2893,7 @@
      "foreign_streak": 0.0,
      "trust_streak": 3.0,
      "foreign5": -4469.69,
-     "trust5": 6407.45,
+     "trust5": 6497.45,
      "hits": [
       "動能型"
      ]
@@ -2502,8 +2903,8 @@
      "name": "大聯大",
      "close": 85.2,
      "chg_pct": 0.59,
-     "volume": 39930.71,
-     "avg_vol20": 14517.67,
+     "volume": 40047.71,
+     "avg_vol20": 14523.52,
      "ma20_dist": 6.79,
      "vol_ratio": 2.22,
      "foreign_streak": 0.0,
@@ -2529,6 +2930,24 @@
      "trust5": 0.0,
      "hits": [
       "動能型"
+     ]
+    },
+    {
+     "code": "2395",
+     "name": "研華",
+     "close": 776.0,
+     "chg_pct": 9.92,
+     "volume": 10595.9,
+     "avg_vol20": 3674.72,
+     "ma20_dist": 21.91,
+     "vol_ratio": 2.1,
+     "foreign_streak": 2.0,
+     "trust_streak": 13.0,
+     "foreign5": -1398.93,
+     "trust5": 3307.68,
+     "hits": [
+      "動能型",
+      "成長型"
      ]
     },
     {
@@ -2673,10 +3092,10 @@
      "name": "鴻海",
      "close": 222.5,
      "chg_pct": 3.01,
-     "volume": 52742.13,
-     "avg_vol20": 39996.78,
+     "volume": 53052.13,
+     "avg_vol20": 40012.28,
      "ma20_dist": 2.66,
-     "vol_ratio": 1.63,
+     "vol_ratio": 1.64,
      "foreign_streak": 3.0,
      "trust_streak": 3.0,
      "foreign5": 24920.43,
@@ -2697,7 +3116,7 @@
      "foreign_streak": 6.0,
      "trust_streak": 0.0,
      "foreign5": 14036.14,
-     "trust5": -13689.45,
+     "trust5": -13449.45,
      "hits": [
       "動能型"
      ]
@@ -2707,10 +3126,10 @@
      "name": "嘉澤",
      "close": 1770.0,
      "chg_pct": 2.61,
-     "volume": 1882.06,
-     "avg_vol20": 1510.04,
+     "volume": 1893.06,
+     "avg_vol20": 1510.59,
      "ma20_dist": 13.08,
-     "vol_ratio": 1.59,
+     "vol_ratio": 1.6,
      "foreign_streak": 0.0,
      "trust_streak": 3.0,
      "foreign5": -342.52,
@@ -2733,6 +3152,7 @@
      "foreign5": 620.93,
      "trust5": 293.01,
      "hits": [
+      "價值型",
       "動能型"
      ]
     },
@@ -2768,6 +3188,7 @@
      "foreign5": 14050.98,
      "trust5": -15332.77,
      "hits": [
+      "價值型",
       "動能型"
      ]
     },
@@ -2785,6 +3206,7 @@
      "foreign5": 1459.29,
      "trust5": 1.0,
      "hits": [
+      "價值型",
       "動能型"
      ]
     },
@@ -2937,8 +3359,8 @@
      "name": "智邦",
      "close": 1840.0,
      "chg_pct": 0.55,
-     "volume": 7284.1,
-     "avg_vol20": 6357.35,
+     "volume": 7367.1,
+     "avg_vol20": 6361.5,
      "ma60_dist": 8.79,
      "rev_yoy": 106.61,
      "rev_ym": "2026-11",
@@ -2965,8 +3387,8 @@
      "name": "文曄",
      "close": 194.0,
      "chg_pct": 4.3,
-     "volume": 34445.29,
-     "avg_vol20": 9523.92,
+     "volume": 34750.29,
+     "avg_vol20": 9539.17,
      "ma60_dist": 1.48,
      "rev_yoy": 101.4,
      "rev_ym": "2026-11",
@@ -3009,12 +3431,13 @@
      "name": "研華",
      "close": 776.0,
      "chg_pct": 9.92,
-     "volume": 10312.9,
-     "avg_vol20": 3660.57,
+     "volume": 10595.9,
+     "avg_vol20": 3674.72,
      "ma60_dist": 18.67,
      "rev_yoy": 97.54,
      "rev_ym": "2026-11",
      "hits": [
+      "動能型",
       "成長型"
      ]
     },
@@ -3137,8 +3560,8 @@
      "name": "欣陸",
      "close": 21.75,
      "chg_pct": -0.23,
-     "volume": 2276.27,
-     "avg_vol20": 1004.53,
+     "volume": 2359.27,
+     "avg_vol20": 1008.68,
      "ma60_dist": 3.34,
      "rev_yoy": 61.03,
      "rev_ym": "2026-11",
@@ -3267,8 +3690,8 @@
      "name": "華晶科",
      "close": 38.05,
      "chg_pct": 1.87,
-     "volume": 4912.37,
-     "avg_vol20": 1413.35,
+     "volume": 4957.37,
+     "avg_vol20": 1415.6,
      "ma60_dist": 4.9,
      "rev_yoy": 35.98,
      "rev_ym": "2026-11",
@@ -3366,8 +3789,8 @@
      "name": "長榮航",
      "close": 45.05,
      "chg_pct": -1.21,
-     "volume": 55304.08,
-     "avg_vol20": 47217.31,
+     "volume": 56586.08,
+     "avg_vol20": 47281.41,
      "ma60_dist": 1.85,
      "rev_yoy": 26.61,
      "rev_ym": "2026-11",
@@ -3468,7 +3891,7 @@
    {
     "key": "momentum",
     "label": "動能型",
-    "total_picks": 136,
+    "total_picks": 137,
     "pick_days": 19,
     "n5": 60,
     "avg5": -2.7,
@@ -3482,8 +3905,8 @@
    {
     "key": "value",
     "label": "價值型",
-    "total_picks": 691,
-    "pick_days": 20,
+    "total_picks": 719,
+    "pick_days": 21,
     "n5": 564,
     "avg5": 0.2,
     "win5": 44.86,
@@ -3507,7 +3930,16 @@
    {
     "date": "2026-12-18",
     "strategy": "動能型",
-    "count": 41,
+    "count": 42,
+    "avg5": null,
+    "mkt5": null,
+    "avg20": null,
+    "mkt20": null
+   },
+   {
+    "date": "2026-12-18",
+    "strategy": "價值型",
+    "count": 28,
     "avg5": null,
     "mkt5": null,
     "avg20": null,
@@ -3753,15 +4185,6 @@
     "count": 34,
     "avg5": -0.48,
     "mkt5": -4.78,
-    "avg20": null,
-    "mkt20": null
-   },
-   {
-    "date": "2026-12-04",
-    "strategy": "成長型",
-    "count": 32,
-    "avg5": -6.94,
-    "mkt5": -10.13,
     "avg20": null,
     "mkt20": null
    }
