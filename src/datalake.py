@@ -376,11 +376,12 @@ def check_marks(lake: Lake, days: list[str], warnings: list[str]) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True, help="資料庫 repo 的本機路徑")
-    ap.add_argument("--date", help="YYYY-MM-DD，預設為台北時間今天")
+    ap.add_argument("--date", help="YYYY-MM-DD，預設：台北時間 14:00 以後為今天，以前為前一個交易日")
     args = ap.parse_args(argv)
     lake = Lake(Path(args.dir))
-    today = datetime.now(TPE).date()
-    target = date.fromisoformat(args.date) if args.date else today
+    now = datetime.now(TPE)
+    today = now.date()
+    target = date.fromisoformat(args.date) if args.date else store.default_target(now)
     warnings: list[str] = []
 
     # 要處理的交易日：儀表板歷史裡最近 BACKFILL_DAYS 個交易日 ＋ 目標日

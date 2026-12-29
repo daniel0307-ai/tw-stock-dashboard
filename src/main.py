@@ -1,7 +1,7 @@
 """每日排程進入點：抓資料 → 補歷史 → 篩選 → 輸出 docs/data/latest.json。
 
 用法：
-    python -m src.main                 # 以台北時間「今天」執行
+    python -m src.main                 # 台北時間 14:00 以後跑「今天」，14:00 以前跑前一個交易日（排程延遲過午夜時不漏天）
     python -m src.main --date 2026-11-17
     python -m src.main --latest        # 以最近一個已有資料的交易日重算（儀表板改設定後用，週末也可）
 """
@@ -84,7 +84,7 @@ def backfill(target: date, cfg: dict, warnings: list[str]) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", help="YYYY-MM-DD，預設為台北時間今天")
+    ap.add_argument("--date", help="YYYY-MM-DD，預設：台北時間 14:00 以後為今天，以前為前一個交易日")
     ap.add_argument("--latest", action="store_true", help="用最近一個已有資料的交易日重算")
     args = ap.parse_args(argv)
 
@@ -95,7 +95,10 @@ def main(argv=None) -> int:
         target = date.fromisoformat(store.dates_in(store.PRICES)[-1])
         log(f"重算模式：使用最近交易日 {target}")
     else:
-        target = datetime.now(TPE).date()
+        now = datetime.now(TPE)
+        target = store.default_target(now)
+        if target != now.date():
+            log(f"現在是台北時間 {now:%m/%d %H:%M}（{store.SAME_DAY_FROM_HOUR}:00 前），視為延遲的排程，處理前一個交易日 {target}")
     ds = target.isoformat()
     warnings: list[str] = []
 

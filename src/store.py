@@ -1,6 +1,7 @@
 """歷史資料存取：每個交易日一個 CSV，方便 git 追蹤與清理。"""
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -121,6 +122,27 @@ def load_holidays() -> set[str]:
 
 def save_holidays(h: set[str]) -> None:
     HOLIDAYS.write_text("\n".join(sorted(h)) + "\n")
+
+
+# 台北時間這個鐘點以前開始的執行，視為「前一個交易日」的排程。
+# GitHub 排程常延遲 10 小時以上，拖過午夜後若還用「今天」，當天還沒收盤會抓不到行情，前一天就整天漏掉。
+SAME_DAY_FROM_HOUR = 14
+
+
+def default_target(now: datetime) -> date:
+    """沒指定日期時要處理的交易日（now 為台北時間）。
+
+    14:00 以後：今天（週末照舊回傳今天，由呼叫端判斷不執行）。
+    14:00 以前：往前找最近一個平日，略過 holidays.txt 已記錄的休市日。
+    """
+    d = now.date()
+    if now.hour >= SAME_DAY_FROM_HOUR:
+        return d
+    holidays = load_holidays()
+    d -= timedelta(days=1)
+    while d.weekday() >= 5 or d.isoformat() in holidays:
+        d -= timedelta(days=1)
+    return d
 
 
 def load_picks() -> pd.DataFrame:
